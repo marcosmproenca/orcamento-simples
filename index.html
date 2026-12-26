@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gerador de orçamentos e propostas no navegador com prévia A4 e exportação para PDF via impressão.">
+  <title>Orçamento Simples</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 class="brand-title">Orçamento Simples</h1>
+        <p class="brand-subtitle">Preencha os dados e gere o PDF pela impressão do navegador</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary" id="btn-new">Novo orçamento</button>
+        <button type="button" class="btn btn-secondary" id="btn-save-draft">Salvar rascunho</button>
+        <button type="button" class="btn btn-primary" id="btn-print">Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-panel no-print" aria-label="Formulário do orçamento">
+      <div class="status-bar" id="status-bar" role="status" aria-live="polite" hidden></div>
+
+      <form id="quote-form" autocomplete="off" novalidate>
+        <fieldset class="card">
+          <legend class="card-title">Dados do emissor</legend>
+          <div class="field">
+            <label for="issuer-name">Nome ou razão social</label>
+            <input type="text" id="issuer-name" name="issuerName" placeholder="Ex.: Serviços Técnicos Silva">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="issuer-doc">CPF / CNPJ <span class="optional">(opcional)</span></label>
+              <input type="text" id="issuer-doc" name="issuerDoc" placeholder="00.000.000/0001-00">
+            </div>
+            <div class="field">
+              <label for="issuer-contact">Telefone / E-mail</label>
+              <input type="text" id="issuer-contact" name="issuerContact" placeholder="(11) 99999-0000 · email@empresa.com.br">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend class="card-title">Identificação da proposta</legend>
+          <div class="field-row field-row-3">
+            <div class="field">
+              <label for="quote-number">Número</label>
+              <input type="text" id="quote-number" name="quoteNumber" placeholder="2026-001">
+            </div>
+            <div class="field">
+              <label for="issue-date">Emissão</label>
+              <input type="date" id="issue-date" name="issueDate">
+            </div>
+            <div class="field">
+              <label for="validity-days">Validade (dias)</label>
+              <input type="number" id="validity-days" name="validityDays" min="0" max="3650" step="1" inputmode="numeric" placeholder="15">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend class="card-title">Dados do cliente</legend>
+          <div class="field">
+            <label for="client-name">Nome ou empresa</label>
+            <input type="text" id="client-name" name="clientName" placeholder="Ex.: Cliente Exemplo Ltda.">
+          </div>
+          <div class="field">
+            <label for="client-contact">Contato <span class="optional">(telefone / e-mail)</span></label>
+            <input type="text" id="client-contact" name="clientContact" placeholder="(11) 98888-0000 · compras@cliente.com.br">
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <div class="card-header-inline">
+            <legend class="card-title">Itens do orçamento</legend>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-item">Adicionar item</button>
+          </div>
+          <div id="items-container" class="items-list"></div>
+          <p class="field-hint">Use vírgula ou ponto para decimais (ex.: 1,5 ou 280,00).</p>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend class="card-title">Desconto e observações</legend>
+          <div class="field-row discount-row">
+            <div class="field">
+              <label for="discount-type">Tipo de desconto</label>
+              <select id="discount-type" name="discountType">
+                <option value="percent">Percentual (%)</option>
+                <option value="fixed">Valor fixo (R$)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="discount-value" id="discount-value-label">Valor (%)</label>
+              <input type="text" id="discount-value" name="discountValue" inputmode="decimal" placeholder="0">
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">Observações e condições de pagamento</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Prazo de execução, forma de pagamento, garantias..."></textarea>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card drafts-card" aria-labelledby="drafts-heading">
+        <div class="card-header-inline">
+          <h2 class="card-title" id="drafts-heading">Rascunhos salvos</h2>
+          <span class="drafts-count" id="drafts-count">0</span>
+        </div>
+        <p class="drafts-hint" id="active-draft-indicator" hidden></p>
+        <div id="drafts-list" class="drafts-list"></div>
+      </section>
+    </section>
+
+    <section class="preview-panel" aria-label="Prévia do orçamento">
+      <div class="preview-caption no-print">
+        <span>Prévia de impressão (A4)</span>
+        <span class="preview-caption-hint">Na impressão, desmarque &ldquo;Cabeçalhos e rodapés&rdquo; para um PDF limpo.</span>
+      </div>
+
+      <article class="sheet" id="quote-sheet">
+        <header class="sheet-header">
+          <div class="sheet-issuer">
+            <h2 class="sheet-issuer-name" id="preview-issuer-name">Serviços Técnicos Exemplo</h2>
+            <p class="sheet-meta-line" id="preview-issuer-doc"></p>
+            <p class="sheet-meta-line" id="preview-issuer-contact"></p>
+          </div>
+          <div class="sheet-doc-info">
+            <p class="sheet-doc-label">Orçamento</p>
+            <p class="sheet-doc-number" id="preview-quote-number"></p>
+            <dl class="sheet-dates">
+              <div id="preview-issue-date-row">
+                <dt>Emissão</dt>
+                <dd id="preview-issue-date"></dd>
+              </div>
+              <div id="preview-valid-until-row">
+                <dt>Validade</dt>
+                <dd id="preview-valid-until"></dd>
+              </div>
+            </dl>
+          </div>
+        </header>
+
+        <section class="sheet-client" aria-label="Cliente">
+          <p class="sheet-section-label">Para</p>
+          <p class="sheet-client-name" id="preview-client-name"></p>
+          <p class="sheet-meta-line" id="preview-client-contact"></p>
+        </section>
+
+        <section class="sheet-items" aria-label="Itens">
+          <table class="sheet-table">
+            <thead>
+              <tr>
+                <th class="col-desc">Descrição</th>
+                <th class="col-qty num">Qtd.</th>
+                <th class="col-unit num">Valor unit.</th>
+                <th class="col-total num">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="preview-items-body"></tbody>
+          </table>
+        </section>
+
+        <section class="sheet-totals-wrap" aria-label="Resumo de valores">
+          <dl class="sheet-totals">
+            <div class="total-row">
+              <dt>Subtotal</dt>
+              <dd class="num" id="preview-subtotal">R$ 0,00</dd>
+            </div>
+            <div class="total-row" id="preview-discount-row" hidden>
+              <dt id="preview-discount-label">Desconto</dt>
+              <dd class="num" id="preview-discount">− R$ 0,00</dd>
+            </div>
+            <div class="total-row total-grand">
+              <dt>Total</dt>
+              <dd class="num" id="preview-total">R$ 0,00</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="sheet-notes" id="preview-notes-section" aria-label="Observações">
+          <p class="sheet-section-label">Observações e condições de pagamento</p>
+          <p class="sheet-notes-text" id="preview-notes"></p>
+        </section>
+
+        <footer class="sheet-footer">
+          <div class="signature-block">
+            <div class="signature-line"></div>
+            <p>Aprovação do cliente</p>
+          </div>
+          <div class="signature-block signature-date">
+            <div class="signature-line"></div>
+            <p>Data</p>
+          </div>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
