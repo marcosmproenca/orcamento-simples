@@ -11,13 +11,45 @@
   <header class="topbar no-print">
     <div class="topbar-inner">
       <div class="brand">
-        <h1 class="brand-title">Orçamento Simples</h1>
-        <p class="brand-subtitle">Preencha os dados e gere o PDF pela impressão do navegador</p>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Orçamento Simples</h1>
+          <p class="brand-subtitle">Preencha os dados e gere o PDF pela impressão do navegador</p>
+        </div>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="btn btn-secondary" id="btn-new">Novo orçamento</button>
-        <button type="button" class="btn btn-secondary" id="btn-save-draft">Salvar rascunho</button>
-        <button type="button" class="btn btn-primary" id="btn-print">Imprimir / Salvar PDF</button>
+        <button type="button" class="btn btn-topbar-secondary" id="btn-new">
+          <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="11" x2="12" y2="17"></line>
+            <line x1="9" y1="14" x2="15" y2="14"></line>
+          </svg>
+          <span>Novo orçamento</span>
+        </button>
+        <button type="button" class="btn btn-topbar-secondary" id="btn-save-draft">
+          <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span id="btn-save-draft-label">Salvar rascunho</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-print">
+          <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Imprimir / Salvar PDF</span>
+        </button>
       </div>
     </div>
   </header>
@@ -28,7 +60,20 @@
 
       <form id="quote-form" autocomplete="off" novalidate>
         <fieldset class="card">
-          <legend class="card-title">Dados do emissor</legend>
+          <legend class="sr-only">Dados do emissor</legend>
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M9 21V9h6v12"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                <line x1="17" y1="7" x2="17.01" y2="7"></line>
+                <line x1="7" y1="11" x2="7.01" y2="11"></line>
+                <line x1="17" y1="11" x2="17.01" y2="11"></line>
+              </svg>
+            </span>
+            <h2 class="card-title">Dados do emissor</h2>
+          </div>
           <div class="field">
             <label for="issuer-name">Nome ou razão social</label>
             <input type="text" id="issuer-name" name="issuerName" placeholder="Ex.: Serviços Técnicos Silva">
@@ -46,7 +91,18 @@
         </fieldset>
 
         <fieldset class="card">
-          <legend class="card-title">Identificação da proposta</legend>
+          <legend class="sr-only">Identificação da proposta</legend>
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="12" y2="17"></line>
+              </svg>
+            </span>
+            <h2 class="card-title">Identificação da proposta</h2>
+          </div>
           <div class="field-row field-row-3">
             <div class="field">
               <label for="quote-number">Número</label>
@@ -64,7 +120,16 @@
         </fieldset>
 
         <fieldset class="card">
-          <legend class="card-title">Dados do cliente</legend>
+          <legend class="sr-only">Dados do cliente</legend>
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <h2 class="card-title">Dados do cliente</h2>
+          </div>
           <div class="field">
             <label for="client-name">Nome ou empresa</label>
             <input type="text" id="client-name" name="clientName" placeholder="Ex.: Cliente Exemplo Ltda.">
@@ -76,16 +141,45 @@
         </fieldset>
 
         <fieldset class="card">
-          <div class="card-header-inline">
-            <legend class="card-title">Itens do orçamento</legend>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-item">Adicionar item</button>
+          <legend class="sr-only">Itens do orçamento</legend>
+          <div class="card-header card-header-inline">
+            <div class="card-header-group">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+              </span>
+              <h2 class="card-title">Itens do orçamento</h2>
+            </div>
+            <button type="button" class="btn btn-accent-soft btn-sm" id="btn-add-item">
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Adicionar item</span>
+            </button>
           </div>
           <div id="items-container" class="items-list"></div>
           <p class="field-hint">Use vírgula ou ponto para decimais (ex.: 1,5 ou 280,00).</p>
         </fieldset>
 
         <fieldset class="card">
-          <legend class="card-title">Desconto e observações</legend>
+          <legend class="sr-only">Desconto e observações</legend>
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <line x1="19" y1="5" x2="5" y2="19"></line>
+                <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              </svg>
+            </span>
+            <h2 class="card-title">Desconto e observações</h2>
+          </div>
           <div class="field-row discount-row">
             <div class="field">
               <label for="discount-type">Tipo de desconto</label>
@@ -107,8 +201,15 @@
       </form>
 
       <section class="card drafts-card" aria-labelledby="drafts-heading">
-        <div class="card-header-inline">
-          <h2 class="card-title" id="drafts-heading">Rascunhos salvos</h2>
+        <div class="card-header card-header-inline">
+          <div class="card-header-group">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </span>
+            <h2 class="card-title" id="drafts-heading">Rascunhos salvos</h2>
+          </div>
           <span class="drafts-count" id="drafts-count">0</span>
         </div>
         <p class="drafts-hint" id="active-draft-indicator" hidden></p>
@@ -118,85 +219,102 @@
 
     <section class="preview-panel" aria-label="Prévia do orçamento">
       <div class="preview-caption no-print">
-        <span>Prévia de impressão (A4)</span>
+        <span class="preview-caption-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          Prévia de impressão (A4)
+        </span>
         <span class="preview-caption-hint">Na impressão, desmarque &ldquo;Cabeçalhos e rodapés&rdquo; para um PDF limpo.</span>
       </div>
 
       <article class="sheet" id="quote-sheet">
-        <header class="sheet-header">
-          <div class="sheet-issuer">
-            <h2 class="sheet-issuer-name" id="preview-issuer-name">Serviços Técnicos Exemplo</h2>
-            <p class="sheet-meta-line" id="preview-issuer-doc"></p>
-            <p class="sheet-meta-line" id="preview-issuer-contact"></p>
-          </div>
-          <div class="sheet-doc-info">
-            <p class="sheet-doc-label">Orçamento</p>
-            <p class="sheet-doc-number" id="preview-quote-number"></p>
-            <dl class="sheet-dates">
-              <div id="preview-issue-date-row">
-                <dt>Emissão</dt>
-                <dd id="preview-issue-date"></dd>
+        <div class="sheet-brand-stripe" aria-hidden="true"></div>
+        <div class="sheet-body">
+          <header class="sheet-header">
+            <div class="sheet-issuer">
+              <p class="sheet-issuer-eyebrow">Proposta comercial</p>
+              <h2 class="sheet-issuer-name" id="preview-issuer-name">Serviços Técnicos Exemplo</h2>
+              <p class="sheet-meta-line" id="preview-issuer-doc"></p>
+              <p class="sheet-meta-line" id="preview-issuer-contact"></p>
+            </div>
+            <div class="sheet-doc-info">
+              <p class="sheet-doc-label">Orçamento</p>
+              <dl class="sheet-meta-box">
+                <div class="sheet-meta-row sheet-meta-row-primary">
+                  <dt>Número</dt>
+                  <dd id="preview-quote-number"></dd>
+                </div>
+                <div class="sheet-meta-row" id="preview-issue-date-row">
+                  <dt>Emissão</dt>
+                  <dd id="preview-issue-date"></dd>
+                </div>
+                <div class="sheet-meta-row" id="preview-valid-until-row">
+                  <dt>Validade</dt>
+                  <dd id="preview-valid-until"></dd>
+                </div>
+              </dl>
+            </div>
+          </header>
+
+          <section class="sheet-client" aria-label="Cliente">
+            <p class="sheet-section-label">Para</p>
+            <p class="sheet-client-name" id="preview-client-name"></p>
+            <p class="sheet-meta-line" id="preview-client-contact"></p>
+          </section>
+
+          <section class="sheet-items" aria-label="Itens">
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th class="col-desc">Descrição</th>
+                  <th class="col-qty num">Qtd.</th>
+                  <th class="col-unit num">Valor unit.</th>
+                  <th class="col-total num">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="preview-items-body"></tbody>
+            </table>
+          </section>
+
+          <section class="sheet-totals-wrap" aria-label="Resumo de valores">
+            <dl class="sheet-totals">
+              <div class="sheet-totals-lines">
+                <div class="total-row">
+                  <dt>Subtotal</dt>
+                  <dd class="num" id="preview-subtotal">R$ 0,00</dd>
+                </div>
+                <div class="total-row total-discount" id="preview-discount-row" hidden>
+                  <dt id="preview-discount-label">Desconto</dt>
+                  <dd class="num" id="preview-discount">− R$ 0,00</dd>
+                </div>
               </div>
-              <div id="preview-valid-until-row">
-                <dt>Validade</dt>
-                <dd id="preview-valid-until"></dd>
+              <div class="total-row total-grand">
+                <dt>Total</dt>
+                <dd class="num" id="preview-total">R$ 0,00</dd>
               </div>
             </dl>
-          </div>
-        </header>
+          </section>
 
-        <section class="sheet-client" aria-label="Cliente">
-          <p class="sheet-section-label">Para</p>
-          <p class="sheet-client-name" id="preview-client-name"></p>
-          <p class="sheet-meta-line" id="preview-client-contact"></p>
-        </section>
+          <section class="sheet-notes" id="preview-notes-section" aria-label="Observações">
+            <p class="sheet-section-label">Observações e condições de pagamento</p>
+            <p class="sheet-notes-text" id="preview-notes"></p>
+          </section>
 
-        <section class="sheet-items" aria-label="Itens">
-          <table class="sheet-table">
-            <thead>
-              <tr>
-                <th class="col-desc">Descrição</th>
-                <th class="col-qty num">Qtd.</th>
-                <th class="col-unit num">Valor unit.</th>
-                <th class="col-total num">Subtotal</th>
-              </tr>
-            </thead>
-            <tbody id="preview-items-body"></tbody>
-          </table>
-        </section>
-
-        <section class="sheet-totals-wrap" aria-label="Resumo de valores">
-          <dl class="sheet-totals">
-            <div class="total-row">
-              <dt>Subtotal</dt>
-              <dd class="num" id="preview-subtotal">R$ 0,00</dd>
+          <footer class="sheet-footer">
+            <div class="signature-block">
+              <div class="signature-line"></div>
+              <p class="signature-label">Aprovação do cliente</p>
+              <p class="signature-sublabel">Nome / Assinatura</p>
             </div>
-            <div class="total-row" id="preview-discount-row" hidden>
-              <dt id="preview-discount-label">Desconto</dt>
-              <dd class="num" id="preview-discount">− R$ 0,00</dd>
+            <div class="signature-block signature-date">
+              <div class="signature-line"></div>
+              <p class="signature-label">Data</p>
+              <p class="signature-sublabel">___ / ___ / ______</p>
             </div>
-            <div class="total-row total-grand">
-              <dt>Total</dt>
-              <dd class="num" id="preview-total">R$ 0,00</dd>
-            </div>
-          </dl>
-        </section>
-
-        <section class="sheet-notes" id="preview-notes-section" aria-label="Observações">
-          <p class="sheet-section-label">Observações e condições de pagamento</p>
-          <p class="sheet-notes-text" id="preview-notes"></p>
-        </section>
-
-        <footer class="sheet-footer">
-          <div class="signature-block">
-            <div class="signature-line"></div>
-            <p>Aprovação do cliente</p>
-          </div>
-          <div class="signature-block signature-date">
-            <div class="signature-line"></div>
-            <p>Data</p>
-          </div>
-        </footer>
+          </footer>
+        </div>
       </article>
     </section>
   </main>
