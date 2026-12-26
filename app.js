@@ -313,6 +313,7 @@
     statusBar: document.getElementById("status-bar"),
     btnNew: document.getElementById("btn-new"),
     btnSaveDraft: document.getElementById("btn-save-draft"),
+    btnSaveDraftLabel: document.getElementById("btn-save-draft-label"),
     btnPrint: document.getElementById("btn-print"),
     btnAddItem: document.getElementById("btn-add-item"),
     issuerName: document.getElementById("issuer-name"),
@@ -709,12 +710,20 @@
       el.activeDraftIndicator.textContent =
         "Editando rascunho: " + activeDraft.title + " (salvar atualiza este registro).";
       el.activeDraftIndicator.hidden = false;
-      el.btnSaveDraft.textContent = "Atualizar rascunho";
+      if (el.btnSaveDraftLabel) {
+        el.btnSaveDraftLabel.textContent = "Atualizar rascunho";
+      } else {
+        el.btnSaveDraft.textContent = "Atualizar rascunho";
+      }
     } else {
       activeDraftId = null;
       el.activeDraftIndicator.textContent = "";
       el.activeDraftIndicator.hidden = true;
-      el.btnSaveDraft.textContent = "Salvar rascunho";
+      if (el.btnSaveDraftLabel) {
+        el.btnSaveDraftLabel.textContent = "Salvar rascunho";
+      } else {
+        el.btnSaveDraft.textContent = "Salvar rascunho";
+      }
     }
 
     const fragment = document.createDocumentFragment();
